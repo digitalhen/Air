@@ -142,6 +142,12 @@ final class AQIHistory {
         }
         return all
     }
+
+    /// Discards all history. Call when the location (zip code) changes so
+    /// readings from different places aren't charted together.
+    func clear() {
+        UserDefaults.standard.removeObject(forKey: key)
+    }
 }
 
 
@@ -161,6 +167,12 @@ final class Notifier {
                 print("notification auth error: \(error)")
             }
         }
+    }
+
+    /// Forgets the last category so the next reading establishes a fresh
+    /// baseline (used when the location changes).
+    func reset() {
+        UserDefaults.standard.removeObject(forKey: lastCategoryKey)
     }
 
     func notifyIfCategoryChanged(area: String, aqi: Int, category: Category) {

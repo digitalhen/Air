@@ -62,17 +62,26 @@ class MenuViewController: NSViewController {
     }
     
     @IBAction func zipcodeDidChange(_ sender: NSTextField) {
-        guard let text = sender.cell?.title else { return }
-        guard validZipCode(postalCode: text) else { return }
-        UserDefaults.standard.zipcode = text
-        UserDefaults.standard.synchronize()
+        applyZipcode(sender.stringValue)
     }
-    
+
     func textFieldDidChange(_ sender: NSTextField) {
-        guard let text = sender.cell?.title else { return }
-        guard validZipCode(postalCode: text) else { return }
-        UserDefaults.standard.zipcode = text
+        applyZipcode(sender.stringValue)
+    }
+
+    /// Single entry point for a zip-code edit. Persists the value and, when the
+    /// location actually changes, resets the chart history and notification
+    /// baseline so data from different places isn't mixed together.
+    private func applyZipcode(_ newZip: String) {
+        guard validZipCode(postalCode: newZip) else { return }
+        let previous = UserDefaults.standard.zipcode
+        UserDefaults.standard.zipcode = newZip
         UserDefaults.standard.synchronize()
+        if newZip != previous {
+            AQIHistory.shared.clear()
+            Notifier.shared.reset()
+            updateChart()
+        }
         refresh()
     }
     
@@ -102,10 +111,7 @@ class MenuViewController: NSViewController {
 extension MenuViewController: NSTextFieldDelegate {
     public override func controlTextDidChange(_ obj: Notification) {
         if let textField = obj.object as? NSTextField, self.zipcodeLabel.identifier == textField.identifier {
-            guard validZipCode(postalCode: textField.stringValue) else { return }
-            UserDefaults.standard.zipcode = textField.stringValue
-            UserDefaults.standard.synchronize()
-            refresh()
+            applyZipcode(textField.stringValue)
         }
     }
 }
@@ -122,14 +128,7 @@ final class SparklineView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
 
-        // Card background + border.
-        let card = NSBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), xRadius: 6, yRadius: 6)
-        NSColor.textBackgroundColor.setFill()
-        card.fill()
-        card.lineWidth = 1
-        NSColor.separatorColor.setStroke()
-        card.stroke()
-
+        // No background — draw a bare sparkline directly over the popover.
         guard readings.count >= 2 else {
             drawMessage("Collecting air quality history…", atTop: false)
             return
