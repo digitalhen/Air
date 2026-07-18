@@ -134,7 +134,11 @@ final class SparklineView: NSView {
             return
         }
 
-        let plot = bounds.insetBy(dx: 8, dy: 10)
+        // Reserve a band at the top for the label so the line never rises into it.
+        let plot = NSRect(x: bounds.minX + 8,
+                          y: bounds.minY + 8,
+                          width: bounds.width - 16,
+                          height: bounds.height - 8 - 20)
         let values = readings.map { CGFloat($0.aqi) }
         // Floor the scale at 50 so a stretch of "Good" readings isn't blown up to full height.
         let scale = max(values.max() ?? 1, 50)
@@ -145,28 +149,71 @@ final class SparklineView: NSView {
             return NSPoint(x: x, y: y)
         }
 
-        // Filled area under the line.
-        let area = NSBezierPath()
-        area.move(to: NSPoint(x: plot.minX, y: plot.minY))
-        for i in readings.indices { area.line(to: point(i)) }
-        area.line(to: NSPoint(x: plot.maxX, y: plot.minY))
-        area.close()
-        NSColor.controlAccentColor.withAlphaComponent(0.12).setFill()
-        area.fill()
+        guard let ctx = NSGraphicsContext.current?.cgContext else { return }
+        let rgb = CGColorSpaceCreateDeviceRGB()
 
-        // Trend line.
-        let line = NSBezierPath()
-        line.lineWidth = 1.5
-        line.move(to: point(0))
-        for i in 1..<readings.count { line.line(to: point(i)) }
-        NSColor.controlAccentColor.setStroke()
-        line.stroke()
+        // Bold neon palette.
+        let neonCyan = NSColor(red: 0.0, green: 1.0, blue: 0.94, alpha: 1)
+        let neonMagenta = NSColor(red: 1.0, green: 0.12, blue: 0.82, alpha: 1)
 
-        // Dot on the latest reading, colored by its category.
+        // Line path (reused for the glow and the gradient fill).
+        let linePath = CGMutablePath()
+        linePath.move(to: point(0))
+        for i in 1..<readings.count { linePath.addLine(to: point(i)) }
+
+        // Neon glow under the line.
+        let areaPath = CGMutablePath()
+        areaPath.move(to: CGPoint(x: plot.minX, y: plot.minY))
+        for i in readings.indices { areaPath.addLine(to: point(i)) }
+        areaPath.addLine(to: CGPoint(x: plot.maxX, y: plot.minY))
+        areaPath.closeSubpath()
+        ctx.saveGState()
+        ctx.addPath(areaPath)
+        ctx.clip()
+        let areaGradient = CGGradient(colorsSpace: rgb, colors: [
+            neonCyan.withAlphaComponent(0.35).cgColor,
+            neonMagenta.withAlphaComponent(0.02).cgColor
+        ] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(areaGradient,
+                               start: CGPoint(x: plot.minX, y: plot.maxY),
+                               end: CGPoint(x: plot.minX, y: plot.minY),
+                               options: [])
+        ctx.restoreGState()
+
+        // Stroke outline of the line, used twice: once for the glow, once clipped for the gradient.
+        let stroked = linePath.copy(strokingWithWidth: 2.6, lineCap: .round, lineJoin: .round, miterLimit: 10)
+
+        // 1) Glow halo.
+        ctx.saveGState()
+        ctx.setShadow(offset: .zero, blur: 9, color: neonCyan.withAlphaComponent(0.9).cgColor)
+        ctx.addPath(stroked)
+        ctx.setFillColor(neonCyan.cgColor)
+        ctx.fillPath()
+        ctx.restoreGState()
+
+        // 2) Neon cyan -> magenta gradient along the line.
+        ctx.saveGState()
+        ctx.addPath(stroked)
+        ctx.clip()
+        let lineGradient = CGGradient(colorsSpace: rgb, colors: [
+            neonCyan.cgColor, neonMagenta.cgColor
+        ] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(lineGradient,
+                               start: CGPoint(x: plot.minX, y: plot.midY),
+                               end: CGPoint(x: plot.maxX, y: plot.midY),
+                               options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        ctx.restoreGState()
+
+        // Glowing dot on the latest reading, colored by its category.
         let last = readings.count - 1
         let p = point(last)
-        SparklineView.color(forCategory: readings[last].categoryNumber).setFill()
-        NSBezierPath(ovalIn: NSRect(x: p.x - 3, y: p.y - 3, width: 6, height: 6)).fill()
+        let dotColor = SparklineView.color(forCategory: readings[last].categoryNumber)
+        ctx.saveGState()
+        ctx.setShadow(offset: .zero, blur: 7, color: dotColor.cgColor)
+        ctx.setFillColor(dotColor.cgColor)
+        ctx.addPath(CGPath(ellipseIn: NSRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7), transform: nil))
+        ctx.fillPath()
+        ctx.restoreGState()
 
         drawMessage("AQI \(readings[last].aqi) · last \(readings.count)", atTop: true)
     }
