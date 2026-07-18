@@ -1,0 +1,79 @@
+{
+  "" : {
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Air-primary.dia",
+    "emit-module-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Air-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Air-primary-emit-module.dia",
+    "pch" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Air-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Air-primary.swiftdeps"
+  },
+  "/Users/henry/Code/Air/Air/AirQuality.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AirQuality~partial.swiftmodule"
+  },
+  "/Users/henry/Code/Air/Air/AppDelegate.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/AppDelegate~partial.swiftmodule"
+  },
+  "/Users/henry/Code/Air/Air/MenuViewController.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/MenuViewController~partial.swiftmodule"
+  },
+  "/Users/henry/Code/Air/Air/PopOver.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/PopOver~partial.swiftmodule"
+  },
+  "/Users/henry/Code/Air/Air/Secrets.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/Secrets~partial.swiftmodule"
+  },
+  "/Users/henry/Code/Air/Air/UserDefaults.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/UserDefaults~partial.swiftmodule"
+  },
+  "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/henry/Code/Air/build/Build/Intermediates.noindex/Air.build/Debug/Air.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}
